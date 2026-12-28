@@ -695,6 +695,10 @@
   background: #ffffff;
   cursor: pointer;
   transition: var(--transition-smooth);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .uploadDropzone:hover {
@@ -742,18 +746,16 @@
 .uploadSubText {
   font-size: 0.76rem;
   color: var(--text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .previewFileName {
   display: block;
   font-size: 0.74rem;
   color: var(--text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .removePreviewBtn {

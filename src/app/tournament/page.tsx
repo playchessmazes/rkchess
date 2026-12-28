@@ -216,7 +216,7 @@ export default async function TournamentPage() {
       </div>
 
       {/* Main Content Grid: Flyer Info & Registration Form */}
-      <main className="container">
+      <main className={`container ${styles.mainContainer}`}>
         <div className={styles.contentGrid}>
 
           {/* Left Column: Tournament Details */}
