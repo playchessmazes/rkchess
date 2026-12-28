@@ -70,7 +70,7 @@ export default async function Home() {
           <div className="container">
             <div className={styles.heroContent}>
               <div className={styles.heroBadge}>Welcome to RK Chess Academy</div>
-              <h1 className={styles.heroTitle}>A journey to start learning <span className={styles.highlight}>Chess</span></h1>
+              <h1 className={styles.heroTitle}>A  to start learning <span className={styles.highlight}>Chess</span></h1>
               <p className={styles.heroSubtitle}>
                 Master the game of kings with expert guidance. We build champions through dedication, strategy, and passion.
               </p>
@@ -90,13 +90,13 @@ export default async function Home() {
               <div className={styles.sectionDivider}></div>
               <p className={styles.sectionSubtitle}>Guiding the next generation of Chess Champions</p>
             </div>
-            
+
             <div className={styles.coachCard}>
               <div className={styles.coachInfo}>
                 <span className={styles.coachTag}>FOUNDER & CHIEF COACH</span>
                 <h3 className={styles.coachName}>M. Kishore Kumar</h3>
                 <p className={styles.coachTitle}>International FIDE Rated Player & Sr. Chess Coach</p>
-                
+
                 <p className={styles.coachBio}>
                   With years of dedicated professional chess playing and coaching experience, M. Kishore Kumar has trained hundreds of students from beginners to state and national level competitive players. His strategic methodology focuses on deep tactical vision, endgame mastery, and psychological resilience.
                 </p>
