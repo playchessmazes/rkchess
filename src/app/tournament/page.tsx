@@ -145,7 +145,7 @@ export default async function TournamentPage() {
                 <MapPin size={18} /> ST ANN'S EM SCHOOL, PILLIGUNDLA
               </div>
               <div className={styles.metaPill}>
-                <CreditCard size={18} /> ENTRY FEE: ₹500
+                <CreditCard size={18} /> ENTRY FEE: 500000000
               </div>
             </div>
 
