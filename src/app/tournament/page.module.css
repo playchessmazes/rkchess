@@ -712,6 +712,26 @@
     border-radius: 18px;
   }
 
+  .registerCard {
+    border-radius: 18px;
+  }
+
+  .registerCardHeader {
+    padding: 1.25rem 1rem;
+  }
+
+  .registerHeaderTitle {
+    font-size: 1.3rem;
+  }
+
+  .registerHeaderSub {
+    font-size: 0.82rem;
+  }
+
+  .registerCardBody {
+    padding: 1rem 0.9rem;
+  }
+
   .cardTitle {
     font-size: 1.25rem;
     margin-bottom: 1rem;
