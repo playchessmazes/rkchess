@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  User, Calendar, Users, Phone, 
-  Award, Hash, Trophy, MapPin, 
+import {
+  User, Calendar, Users, Phone,
+  Award, Hash, Trophy, MapPin,
   Loader2, CheckCircle2, Copy, Check,
   CreditCard, Upload, Building2
 } from "lucide-react";
@@ -32,10 +32,10 @@ const calculateCategory = (dobString: string): string => {
   if (!dobString) return "";
   const dob = new Date(dobString);
   if (isNaN(dob.getTime())) return "";
-  
+
   const birthYear = dob.getFullYear();
   const age = 2027 - birthYear; // FIDE age calculation calendar year rule
-  
+
   if (age <= 7) return "u7";
   if (age <= 9) return "u9";
   if (age <= 11) return "u11";
@@ -46,9 +46,9 @@ const calculateCategory = (dobString: string): string => {
 
 // Helper function to compress images using HTML5 Canvas client-side
 const compressImage = (
-  file: File, 
-  maxWidth = 1000, 
-  maxHeight = 1000, 
+  file: File,
+  maxWidth = 1000,
+  maxHeight = 1000,
   quality = 0.7
 ): Promise<string> => {
   return new Promise((resolve, reject) => {
@@ -85,7 +85,7 @@ const compressImage = (
         }
 
         ctx.drawImage(img, 0, 0, width, height);
-        
+
         // Convert to jpeg with specified quality (great compression ratio)
         const compressedBase64 = canvas.toDataURL("image/jpeg", quality);
         resolve(compressedBase64);
@@ -136,10 +136,10 @@ export default function RegistrationForm() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    
+
     setFormData((prev) => {
       const updated = { ...prev, [name]: value };
-      
+
       // Auto-calculate category when Date of Birth changes
       if (name === "dob" && value) {
         const calculatedCategory = calculateCategory(value);
@@ -147,7 +147,7 @@ export default function RegistrationForm() {
           updated.category = calculatedCategory;
         }
       }
-      
+
       return updated;
     });
 
@@ -171,20 +171,20 @@ export default function RegistrationForm() {
     if (file) {
       // Validate file type
       if (!file.type.startsWith("image/")) {
-        setErrors((prev) => ({ 
-          ...prev, 
-          paymentScreenshot: "Please upload an image file (PNG, JPG, or JPEG)" 
+        setErrors((prev) => ({
+          ...prev,
+          paymentScreenshot: "Please upload an image file (PNG, JPG, or JPEG)"
         }));
         return;
       }
 
       setFileName(file.name);
-      
+
       try {
         // Compress image to max 1000px width/height and 70% quality in browser
         const compressedBase64 = await compressImage(file, 1000, 1000, 0.7);
         setFormData((prev) => ({ ...prev, paymentScreenshot: compressedBase64 }));
-        
+
         if (errors.paymentScreenshot) {
           setErrors((prev) => {
             const next = { ...prev };
@@ -213,7 +213,7 @@ export default function RegistrationForm() {
 
   const validateForm = (): FormErrors => {
     const newErrors: FormErrors = {};
-    
+
     // Full Name
     if (!formData.fullName.trim()) {
       newErrors.fullName = "Full name is required";
@@ -408,8 +408,8 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
             <span className={styles.ticketLabel}>Registration ID</span>
             <div className={styles.ticketIdWrapper}>
               <code className={styles.ticketId}>{regId}</code>
-              <button 
-                onClick={handleCopyId} 
+              <button
+                onClick={handleCopyId}
                 className={styles.copyBtn}
                 title="Copy ID"
                 type="button"
@@ -446,7 +446,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
         </div>
 
         <div className={styles.successActions}>
-          <a 
+          <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -454,8 +454,8 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
           >
             Send Slip to Coach on WhatsApp
           </a>
-          <button 
-            onClick={handleResetForm} 
+          <button
+            onClick={handleResetForm}
             className={styles.btnSecondary}
             type="button"
           >
@@ -617,7 +617,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
                   name="club"
                   value={formData.club}
                   onChange={handleInputChange}
-                  placeholder="e.g. AGS / RK Chess Academy"
+                  placeholder="e.g. RK Chess Academy"
                   className={styles.input}
                 />
               </div>
