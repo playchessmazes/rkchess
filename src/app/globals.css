@@ -115,12 +115,13 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   max-width: 1800px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 @media (min-width: 640px) {
   .container {
-    padding: 0 3rem;
+    padding: 0 2.5rem;
   }
 }
 
