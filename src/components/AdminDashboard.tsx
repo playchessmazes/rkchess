@@ -48,6 +48,9 @@ export default function AdminDashboard({ initialData, error, onLogout }: AdminDa
   const [selectedScreenshot, setSelectedScreenshot] = useState<{ url: string; name: string } | null>(null);
   const [isTournamentActive, setIsTournamentActive] = useState<boolean>(true);
   const [isUpdatingSetting, setIsUpdatingSetting] = useState<boolean>(false);
+  const [isClearingData, setIsClearingData] = useState<boolean>(false);
+  const [isCleared, setIsCleared] = useState<boolean>(false);
+  const [clearError, setClearError] = useState<string | null>(null);
 
   // Fetch initial tournament setting
   React.useEffect(() => {
@@ -91,8 +94,35 @@ export default function AdminDashboard({ initialData, error, onLogout }: AdminDa
     open: "Open (All Ages)",
   };
 
+  const handleClearAllData = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to permanently delete ALL registrations and payment screenshots from the database?"
+    );
+    if (!confirmed) return;
+
+    setIsClearingData(true);
+    setClearError(null);
+    try {
+      const res = await fetch("/api/admin/clear-data", { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setIsCleared(true);
+        setSelectedScreenshot(null);
+      } else {
+        setClearError(data.error || "Failed to clear database registrations.");
+      }
+    } catch (err) {
+      console.error("Failed clearing data:", err);
+      setClearError("Network error while clearing database registrations.");
+    } finally {
+      setIsClearingData(false);
+    }
+  };
+
+  const activeData = isCleared ? [] : initialData;
+
   // Filter registrations in real-time
-  const filteredData = initialData.filter((r) => {
+  const filteredData = activeData.filter((r) => {
     const nameMatch = (r.full_name || "").toLowerCase().includes(searchTerm.toLowerCase());
     const phoneMatch = (r.mobile || "").includes(searchTerm);
     const idMatch = (r.id || "").toLowerCase().includes(searchTerm.toLowerCase());
@@ -104,12 +134,12 @@ export default function AdminDashboard({ initialData, error, onLogout }: AdminDa
   });
 
   // Calculate statistics
-  const totalCount = initialData.length;
+  const totalCount = activeData.length;
   const filteredCount = filteredData.length;
   const totalEntryFees = totalCount * 500;
   
   // Count by category
-  const categoryCounts = initialData.reduce((acc: { [key: string]: number }, r) => {
+  const categoryCounts = activeData.reduce((acc: { [key: string]: number }, r) => {
     acc[r.category] = (acc[r.category] || 0) + 1;
     return acc;
   }, {});
@@ -209,15 +239,27 @@ export default function AdminDashboard({ initialData, error, onLogout }: AdminDa
               Export to Excel (CSV)
             </button>
           )}
+          {totalCount > 0 && (
+            <button
+              onClick={handleClearAllData}
+              disabled={isClearingData}
+              className={`${styles.btnAction} ${styles.btnSecondary}`}
+              style={{ color: "#dc2626", borderColor: "rgba(220, 38, 38, 0.35)" }}
+              title="Delete all registrations and screenshots from database"
+            >
+              <Trash2 size={16} />
+              {isClearingData ? "Clearing..." : "Clear All DB Data"}
+            </button>
+          )}
         </div>
       </div>
 
       {/* Error Alert */}
-      {error && (
+      {(error || clearError) && (
         <div className={styles.alertError}>
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
             <AlertTriangle size={20} />
-            <strong>Database Error:</strong> {error}
+            <strong>Database Error:</strong> {error || clearError}
           </div>
         </div>
       )}
