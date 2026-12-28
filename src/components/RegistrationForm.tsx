@@ -603,20 +603,20 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
           </h3>
           
           <p className={styles.paymentInfoText}>
-            Scan the QR code below or pay via PhonePe / UPI to <strong>9700793197</strong> for the entry fee of <strong>₹500/-</strong>. Take a screenshot of the payment confirmation and upload it here to secure your registration.
+            Scan the QR code below or pay via UPI to <strong>9059260464@superyes</strong> (PhonePe: <strong>9700793197</strong>) for the entry fee of <strong>₹500/-</strong>. Take a screenshot of the payment confirmation and upload it here to secure your registration.
           </p>
 
           <div className={styles.qrCard}>
             <div className={styles.qrImageWrapper}>
               <Image 
-                src="/qr.jpeg" 
-                alt="UPI Payment QR Code" 
-                width={180} 
-                height={180}
+                src="/qr-2027.jpg" 
+                alt="UPI Payment QR Code - M Kishore Kumar (9059260464@superyes)" 
+                width={397} 
+                height={829}
                 className={styles.qrImage}
                 unoptimized
               />
-              <span className={styles.qrLabel}>Scan to pay ₹500</span>
+              <span className={styles.qrLabel}>Scan to pay ₹500/-</span>
             </div>
 
             <div className={`${styles.fieldGroup} ${errors.paymentScreenshot ? styles.hasError : ""}`}>
