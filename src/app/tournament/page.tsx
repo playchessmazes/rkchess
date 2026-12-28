@@ -398,13 +398,18 @@ export default async function TournamentPage() {
           </div>
 
           {/* Right Column: Player Registration Form */}
-          <div id="register-form">
-            <div className={styles.infoCard}>
-              <h3 className={styles.cardTitle}>Register for 3rd Open Tournament 2027</h3>
-              <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
-                Fill out the player registration form below and upload your UPI / PhonePe payment screenshot (Entry Fee: ₹500/-).
-              </p>
-              <RegistrationForm />
+          <div id="register-form" className={styles.registerCol}>
+            <div className={styles.registerCard}>
+              <div className={styles.registerCardHeader}>
+                <span className={styles.registerHeaderBadge}>Online Entry &bull; ₹500/-</span>
+                <h3 className={styles.registerHeaderTitle}>Player Registration Form</h3>
+                <p className={styles.registerHeaderSub}>
+                  3rd Open Chess Tournament - 2027 &bull; 24-01-2027 &bull; Afflatus Global School
+                </p>
+              </div>
+              <div className={styles.registerCardBody}>
+                <RegistrationForm />
+              </div>
             </div>
           </div>
 

@@ -119,6 +119,7 @@ export default function RegistrationForm() {
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [regId, setRegId] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedUpi, setCopiedUpi] = useState(false);
   const [fileName, setFileName] = useState("");
 
   // Categories containing both the flyer age limits and Open (All Ages) for older players
@@ -319,6 +320,28 @@ export default function RegistrationForm() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyUpi = () => {
+    navigator.clipboard.writeText("9059260464@superyes");
+    setCopiedUpi(true);
+    setTimeout(() => setCopiedUpi(false), 2000);
+  };
+
+  const handleGenderSelect = (genderValue: "male" | "female") => {
+    setFormData((prev) => ({ ...prev, gender: genderValue }));
+    if (errors.gender) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.gender;
+        return next;
+      });
+    }
+  };
+
+  const handleClearScreenshot = () => {
+    setFormData((prev) => ({ ...prev, paymentScreenshot: "" }));
+    setFileName("");
+  };
+
   const handleResetForm = () => {
     setFormData({
       fullName: "",
@@ -454,14 +477,17 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
 
         {/* Section 1: Required Details */}
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>
-            <User size={18} className={styles.sectionIcon} />
-            Player Details
-          </h3>
-          
+          <div className={styles.sectionHeaderRow}>
+            <span className={styles.stepBadge}>1</span>
+            <h3 className={styles.sectionTitle}>
+              <User size={17} className={styles.sectionIcon} />
+              Player Details
+            </h3>
+          </div>
+
           <div className={styles.grid}>
-            <div className={`${styles.fieldGroup} ${errors.fullName ? styles.hasError : ""}`}>
-              <label htmlFor="fullName">Full Name <span className={styles.required}>*</span></label>
+            <div className={`${styles.fieldGroup} ${styles.fullWidth} ${errors.fullName ? styles.hasError : ""}`}>
+              <label htmlFor="fullName">Player Full Name <span className={styles.required}>*</span></label>
               <div className={styles.inputWrapper}>
                 <User className={styles.inputIcon} size={16} />
                 <input
@@ -470,7 +496,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleInputChange}
-                  placeholder="Enter Player's Name"
+                  placeholder="Enter Player's Full Name"
                   className={styles.input}
                   required
                 />
@@ -496,27 +522,30 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
             </div>
 
             <div className={`${styles.fieldGroup} ${errors.gender ? styles.hasError : ""}`}>
-              <label htmlFor="gender">Gender <span className={styles.required}>*</span></label>
-              <div className={styles.inputWrapper}>
-                <Users className={styles.inputIcon} size={16} />
-                <select
-                  id="gender"
-                  name="gender"
-                  value={formData.gender}
-                  onChange={handleInputChange}
-                  className={styles.select}
-                  required
+              <label>Gender <span className={styles.required}>*</span></label>
+              <div className={styles.segmentedGroup} role="group" aria-label="Gender" id="gender">
+                <button
+                  type="button"
+                  onClick={() => handleGenderSelect("male")}
+                  className={`${styles.segmentedBtn} ${formData.gender === "male" ? styles.segmentedActive : ""}`}
                 >
-                  <option value="" disabled>Select Gender</option>
-                  <option value="male">Boy</option>
-                  <option value="female">Girl</option>
-                </select>
+                  <Users size={15} />
+                  Boy
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleGenderSelect("female")}
+                  className={`${styles.segmentedBtn} ${formData.gender === "female" ? styles.segmentedActive : ""}`}
+                >
+                  <Users size={15} />
+                  Girl
+                </button>
               </div>
               {errors.gender && <span className={styles.errorText}>{errors.gender}</span>}
             </div>
 
             <div className={`${styles.fieldGroup} ${errors.mobile ? styles.hasError : ""}`}>
-              <label htmlFor="mobile">Mobile Number (WhatsApp) <span className={styles.required}>*</span></label>
+              <label htmlFor="mobile">WhatsApp Mobile <span className={styles.required}>*</span></label>
               <div className={styles.inputWrapper}>
                 <Phone className={styles.inputIcon} size={16} />
                 <input
@@ -527,6 +556,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
                   onChange={handleInputChange}
                   placeholder="10-digit WhatsApp number"
                   className={styles.input}
+                  maxLength={10}
                   required
                 />
               </div>
@@ -553,14 +583,14 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
               </div>
               {formData.dob && playerAge !== null && (
                 <span className={styles.autoSelectNote}>
-                  Auto-selected: <strong>{selectedCatLabel}</strong> (Chess age: {playerAge})
+                  Auto-selected: <strong>{selectedCatLabel}</strong> (2027 Chess Age: {playerAge})
                 </span>
               )}
               {errors.category && <span className={styles.errorText}>{errors.category}</span>}
             </div>
 
             <div className={`${styles.fieldGroup} ${errors.cityState ? styles.hasError : ""}`}>
-              <label htmlFor="cityState">City & State <span className={styles.required}>*</span></label>
+              <label htmlFor="cityState">City &amp; State <span className={styles.required}>*</span></label>
               <div className={styles.inputWrapper}>
                 <MapPin className={styles.inputIcon} size={16} />
                 <input
@@ -578,7 +608,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
             </div>
 
             <div className={styles.fieldGroup}>
-              <label htmlFor="club">Club Name <span className={styles.optionalLabel}>(Optional)</span></label>
+              <label htmlFor="club">School / Chess Club <span className={styles.optionalLabel}>(Optional)</span></label>
               <div className={styles.inputWrapper}>
                 <Building2 className={styles.inputIcon} size={16} />
                 <input
@@ -587,7 +617,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
                   name="club"
                   value={formData.club}
                   onChange={handleInputChange}
-                  placeholder="e.g. RK Chess Academy / School"
+                  placeholder="e.g. AGS / RK Chess Academy"
                   className={styles.input}
                 />
               </div>
@@ -597,77 +627,115 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
 
         {/* Section 2: Tournament Payment (Mandatory) */}
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>
-            <CreditCard size={18} className={styles.sectionIcon} />
-            Tournament Entry Fee Payment
-          </h3>
-          
-          <p className={styles.paymentInfoText}>
-            Scan the QR code below or pay via UPI to <strong>9059260464@superyes</strong> (PhonePe: <strong>9700793197</strong>) for the entry fee of <strong>₹500/-</strong>. Take a screenshot of the payment confirmation and upload it here to secure your registration.
-          </p>
+          <div className={styles.sectionHeaderRow}>
+            <span className={styles.stepBadge}>2</span>
+            <h3 className={styles.sectionTitle}>
+              <CreditCard size={17} className={styles.sectionIcon} />
+              Entry Fee Payment (₹500/-)
+            </h3>
+          </div>
 
           <div className={styles.qrCard}>
             <div className={styles.qrImageWrapper}>
-              <Image 
-                src="/qr-2027.jpg" 
-                alt="UPI Payment QR Code - M Kishore Kumar (9059260464@superyes)" 
-                width={397} 
+              <Image
+                src="/qr-2027.jpg"
+                alt="UPI Payment QR Code - M Kishore Kumar (9059260464@superyes)"
+                width={397}
                 height={829}
                 className={styles.qrImage}
                 unoptimized
               />
-              <span className={styles.qrLabel}>Scan to pay ₹500/-</span>
+              <span className={styles.qrLabel}>Scan &amp; Pay ₹500/-</span>
             </div>
 
-            <div className={`${styles.fieldGroup} ${errors.paymentScreenshot ? styles.hasError : ""}`}>
-              <label htmlFor="paymentScreenshot">
-                Upload Payment Screenshot <span className={styles.required}>*</span>
-              </label>
-              
-              <div className={styles.fileUploadWrapper}>
-                <label htmlFor="paymentScreenshotInput" className={styles.fileUploadBtn}>
-                  <Upload size={16} />
-                  Choose File
-                </label>
-                <input
-                  type="file"
-                  id="paymentScreenshotInput"
-                  name="paymentScreenshot"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className={styles.fileInputHidden}
-                  required
-                />
-                <span className={styles.fileNameText}>
-                  {fileName ? fileName : "Select payment screenshot (PNG, JPG, JPEG)"}
-                </span>
+            <div className={styles.paymentDetailsCol}>
+              <div className={styles.upiCopyCard}>
+                <div className={styles.upiCopyMeta}>
+                  <span className={styles.upiCopyLabel}>UPI ID (M Kishore Kumar)</span>
+                  <code className={styles.upiIdText}>9059260464@superyes</code>
+                  <span className={styles.upiSubPhone}>PhonePe / WhatsApp: <strong>9700793197</strong></span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyUpi}
+                  className={styles.upiCopyBtn}
+                >
+                  {copiedUpi ? <Check size={14} /> : <Copy size={14} />}
+                  {copiedUpi ? "Copied" : "Copy UPI"}
+                </button>
               </div>
 
-              {formData.paymentScreenshot && (
-                <div className={styles.previewContainer}>
-                  <img 
-                    src={formData.paymentScreenshot} 
-                    alt="Payment Screenshot Preview" 
-                    className={styles.previewImage} 
+              <div className={`${styles.fieldGroup} ${errors.paymentScreenshot ? styles.hasError : ""}`}>
+                <label htmlFor="paymentScreenshotInput">
+                  Upload Payment Screenshot <span className={styles.required}>*</span>
+                </label>
+
+                <label
+                  htmlFor="paymentScreenshotInput"
+                  className={`${styles.uploadDropzone} ${formData.paymentScreenshot ? styles.uploadDropzoneDone : ""}`}
+                >
+                  <input
+                    type="file"
+                    id="paymentScreenshotInput"
+                    name="paymentScreenshot"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                    className={styles.fileInputHidden}
+                    required
                   />
-                  <span className={styles.previewLabel}>Screenshot Loaded successfully ✓</span>
-                </div>
-              )}
-              {errors.paymentScreenshot && <span className={styles.errorText}>{errors.paymentScreenshot}</span>}
+                  <div className={styles.uploadIconCircle}>
+                    <Upload size={18} />
+                  </div>
+                  <div className={styles.uploadTextCol}>
+                    <span className={styles.uploadMainText}>
+                      {formData.paymentScreenshot ? "Change Payment Screenshot" : "Tap to Upload Payment Screenshot"}
+                    </span>
+                    <span className={styles.uploadSubText}>
+                      {fileName ? fileName : "PNG, JPG or JPEG (auto-compressed)"}
+                    </span>
+                  </div>
+                </label>
+
+                {formData.paymentScreenshot && (
+                  <div className={styles.previewContainer}>
+                    <img
+                      src={formData.paymentScreenshot}
+                      alt="Payment Screenshot Preview"
+                      className={styles.previewImage}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <span className={styles.previewLabel}>Screenshot attached ✓</span>
+                      <span className={styles.previewFileName}>{fileName || "Ready to submit"}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleClearScreenshot}
+                      className={styles.removePreviewBtn}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
+                {errors.paymentScreenshot && <span className={styles.errorText}>{errors.paymentScreenshot}</span>}
+              </div>
             </div>
           </div>
         </div>
 
         {/* Section 3: FIDE Chess Details (Optional) */}
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>
-            <Award size={18} className={styles.sectionIcon} />
-            FIDE Details (Optional)
-          </h3>
-          
+          <div className={styles.sectionHeaderRow}>
+            <span className={`${styles.stepBadge} ${styles.stepBadgeOptional}`}>3</span>
+            <h3 className={styles.sectionTitle}>
+              <Award size={17} className={styles.sectionIcon} />
+              FIDE Details
+              <span className={styles.optionalPill}>Optional</span>
+            </h3>
+          </div>
+
           <div className={styles.grid}>
             <div className={styles.fieldGroup}>
-              <label htmlFor="fideId">FIDE ID <span className={styles.optionalLabel}>(Optional)</span></label>
+              <label htmlFor="fideId">FIDE ID</label>
               <div className={styles.inputWrapper}>
                 <Hash className={styles.inputIcon} size={16} />
                 <input
@@ -683,7 +751,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
             </div>
 
             <div className={`${styles.fieldGroup} ${errors.fideRating ? styles.hasError : ""}`}>
-              <label htmlFor="fideRating">FIDE Rating <span className={styles.optionalLabel}>(Optional)</span></label>
+              <label htmlFor="fideRating">FIDE Rating</label>
               <div className={styles.inputWrapper}>
                 <Award className={styles.inputIcon} size={16} />
                 <input
@@ -703,9 +771,9 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
           </div>
         </div>
 
-        <button 
-          type="submit" 
-          disabled={isSubmitting} 
+        <button
+          type="submit"
+          disabled={isSubmitting}
           className={styles.submitBtn}
         >
           {isSubmitting ? (
@@ -714,7 +782,7 @@ _Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
               Registering Player...
             </>
           ) : (
-            "Complete Tournament Registration"
+            "Complete Tournament Registration • ₹500/-"
           )}
         </button>
       </form>
