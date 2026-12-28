@@ -27,14 +27,14 @@ interface FormErrors {
   [key: string]: string;
 }
 
-// Auto-calculate category based on birth year for 2026 chess calendar
+// Auto-calculate category based on birth year for 2027 chess calendar
 const calculateCategory = (dobString: string): string => {
   if (!dobString) return "";
   const dob = new Date(dobString);
   if (isNaN(dob.getTime())) return "";
   
   const birthYear = dob.getFullYear();
-  const age = 2026 - birthYear; // FIDE age calculation calendar year rule
+  const age = 2027 - birthYear; // FIDE age calculation calendar year rule
   
   if (age <= 7) return "u7";
   if (age <= 9) return "u9";
@@ -210,7 +210,7 @@ export default function RegistrationForm() {
     }
   };
 
-  const validateForm = (): boolean => {
+  const validateForm = (): FormErrors => {
     const newErrors: FormErrors = {};
     
     // Full Name
@@ -270,15 +270,18 @@ export default function RegistrationForm() {
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateForm()) {
-      // Scroll to the first error
-      const firstErrorField = Object.keys(errors)[0];
-      const element = document.getElementsByName(firstErrorField)[0];
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      // Scroll to the first error immediately
+      const firstErrorField = Object.keys(validationErrors)[0];
+      const element =
+        document.getElementsByName(firstErrorField)[0] ||
+        document.getElementById(firstErrorField);
       if (element) {
         element.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -335,32 +338,35 @@ export default function RegistrationForm() {
     setRegId("");
   };
 
-  // Helper to show calculated age
-  const getPlayerAge2026 = (): number | null => {
+  // Helper to show calculated age for 2027 FIDE calendar
+  const getPlayerAge2027 = (): number | null => {
     if (!formData.dob) return null;
     const dob = new Date(formData.dob);
     if (isNaN(dob.getTime())) return null;
-    return 2026 - dob.getFullYear();
+    return 2027 - dob.getFullYear();
   };
 
-  const playerAge = getPlayerAge2026();
+  const playerAge = getPlayerAge2027();
   const selectedCatLabel = categories.find((c) => c.value === formData.category)?.label;
 
   if (submitSuccess) {
     // Construct pre-filled WhatsApp message content
-    const message = `*RK Chess Academy - Summer Open Chess Tournament Registration*
+    const genderLabel = formData.gender === "male" ? "Boy" : "Girl";
+    const message = `*RK Chess Academy - 3rd Open Chess Tournament - 2027 Registration*
 
 *Registration ID:* ${regId}
 *Player Name:* ${formData.fullName}
 *Date of Birth:* ${formData.dob}
+*Gender:* ${genderLabel}
 *Category:* ${selectedCatLabel}
 *WhatsApp No:* ${formData.mobile}
 *City & State:* ${formData.cityState}
 ${formData.club ? `*Club / School:* ${formData.club}` : ""}
 ${formData.fideId ? `*FIDE ID:* ${formData.fideId}` : ""}
 ${formData.fideRating ? `*FIDE Rating:* ${formData.fideRating}` : ""}
+*Event:* 24-01-2027 @ Afflatus Global School, Anantapuramu
 
-_Note: Payment screenshot uploaded successfully._`;
+_Note: Entry fee (₹500/-) payment screenshot uploaded successfully._`;
 
     const whatsappUrl = `https://wa.me/919700793197?text=${encodeURIComponent(message)}`;
 
@@ -597,7 +603,7 @@ _Note: Payment screenshot uploaded successfully._`;
           </h3>
           
           <p className={styles.paymentInfoText}>
-            Scan the QR code below to pay the entry fee of <strong>₹500</strong>. Take a screenshot of the payment confirmation and upload it here to secure your registration.
+            Scan the QR code below or pay via PhonePe / UPI to <strong>9700793197</strong> for the entry fee of <strong>₹500/-</strong>. Take a screenshot of the payment confirmation and upload it here to secure your registration.
           </p>
 
           <div className={styles.qrCard}>

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import {
-  MapPin, Phone, Mail, Award, CheckCircle2,
+  MapPin, Phone, Mail, CheckCircle2,
   Users, MonitorPlay, GraduationCap, MessageCircle
 } from "lucide-react";
 
@@ -23,6 +23,8 @@ const galleryImages = [
 
 import styles from "./page.module.css";
 import { getTournamentActiveSetting } from "@/utils/settings";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const isTournamentActive = await getTournamentActiveSetting();
@@ -70,7 +72,7 @@ export default async function Home() {
           <div className="container">
             <div className={styles.heroContent}>
               <div className={styles.heroBadge}>Welcome to RK Chess Academy</div>
-              <h1 className={styles.heroTitle}>A  to start learning <span className={styles.highlight}>Chess</span></h1>
+              <h1 className={styles.heroTitle}>A journey to start learning <span className={styles.highlight}>Chess</span></h1>
               <p className={styles.heroSubtitle}>
                 Master the game of kings with expert guidance. We build champions through dedication, strategy, and passion.
               </p>
@@ -185,7 +187,7 @@ export default async function Home() {
               <div className={styles.contactInfo}>
                 <div className={styles.contactCard}>
                   <h3>Get In Touch</h3>
-                  <p>Have questions? We'd love to hear from you. Contact us to start your chess journey.</p>
+                  <p>Have questions? We&apos;d love to hear from you. Contact us to start your chess journey.</p>
 
                   <div className={styles.contactList}>
                     <div className={styles.contactItem}>

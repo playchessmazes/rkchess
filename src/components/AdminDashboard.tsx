@@ -166,7 +166,7 @@ export default function AdminDashboard({ initialData, error, onLogout }: AdminDa
       <div className={styles.dashboardHeader}>
         <div className={styles.headerTexts}>
           <h1>RK Chess Academy Admin Panel</h1>
-          <p>Manage registrations for the Summer Open Chess Tournament (07-06-2026)</p>
+          <p>Manage registrations for the 3rd Open Chess Tournament - 2027 (24-01-2027)</p>
         </div>
         <div className={styles.headerActions}>
           {/* Tournament Toggle Button */}

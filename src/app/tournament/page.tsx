@@ -4,21 +4,46 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Trophy, Calendar, MapPin, Award, CheckCircle2,
-  Clock, CreditCard, Utensils, AlertCircle, ShieldCheck
+  Clock, CreditCard, Utensils, AlertCircle, ShieldCheck, Medal
 } from "lucide-react";
 import RegistrationForm from "@/components/RegistrationForm";
 import { getTournamentActiveSetting } from "@/utils/settings";
 import styles from "./page.module.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Tournament Registration - RK Chess Academy",
-  description: "Official registration portal for the 2nd Open Chess Tournament 2026 organized by RK Chess Academy, Anantapuramu. Total cash prizes ₹32,000 & 64 Trophies!",
+  title: "3rd Open Chess Tournament - 2027 | RK Chess Academy",
+  description:
+    "Official registration portal for the 3rd Open Chess Tournament - 2027 organized by RK Chess Academy, Anantapuramu on 24-01-2027 at Afflatus Global School. Total cash prize ₹42,000/-, 64 Trophies & 50 Medals!",
   openGraph: {
-    title: "2nd Open Chess Tournament 2026 | RK Chess Academy",
-    description: "Register online for the 2nd Open Chess Tournament in Anantapur. Cash prize pool ₹32,000 + 64 Trophies & free lunch for all players.",
-    images: ["/logo.jpeg"],
+    title: "3rd Open Chess Tournament - 2027 | RK Chess Academy",
+    description:
+      "Register online for the 3rd Open Chess Tournament - 2027 at Afflatus Global School, Anantapuramu. Cash prize pool ₹42,000/- + 64 Trophies, 50 Medals & free lunch for all participants.",
+    images: ["/tmt-2027-poster.jpg"],
   },
 };
+
+const OPEN_CATEGORY_PRIZES = [
+  { rank: "1st Prize", amount: "₹6,000 + Trophy" },
+  { rank: "2nd Prize", amount: "₹3,500 + Trophy" },
+  { rank: "3rd Prize", amount: "₹2,500 + Trophy" },
+  { rank: "4th Prize", amount: "₹1,800 + Trophy" },
+  { rank: "5th Prize", amount: "₹1,500 + Trophy" },
+  { rank: "6th Prize", amount: "₹1,300 + Trophy" },
+  { rank: "7th Prize", amount: "₹1,100 + Trophy" },
+  { rank: "8th Prize", amount: "₹900 + Trophy" },
+  { rank: "9th Prize", amount: "₹750 + Trophy" },
+  { rank: "10th Prize", amount: "₹650 + Trophy" },
+];
+
+const AGE_CATEGORY_PRIZES = [
+  { place: "1st Prize", prize: "₹900 + Trophy" },
+  { place: "2nd Prize", prize: "₹600 + Trophy" },
+  { place: "3rd Prize", prize: "₹500 + Trophy" },
+  { place: "4th & 5th Place", prize: "Trophy" },
+  { place: "6th to 10th Place", prize: "Medal" },
+];
 
 export default async function TournamentPage() {
   const isTournamentActive = await getTournamentActiveSetting();
@@ -130,28 +155,29 @@ export default async function TournamentPage() {
       <section className={styles.hero}>
         <div className="container">
           <div className={styles.heroContent}>
-            <div className={styles.heroBadge}>Annual Chess Event</div>
+            <div className={styles.heroBadge}>Anantapuramu Official Chess Event</div>
             <h1 className={styles.heroTitle}>
-              2nd OPEN CHESS <span className={styles.highlightGold}>TOURNAMENT 2026</span>
+              3rd OPEN CHESS <span className={styles.highlightGold}>TOURNAMENT - 2027</span>
             </h1>
             <p className={styles.heroSubtitle}>
-              Organized by **RK Chess Academy, Anantapuramu**. Total cash prize pool of **₹32,000** & **64 Trophies**!
+              Organized by <strong>RK Chess Academy, Anantapuramu</strong>. Total cash prize pool of{" "}
+              <strong>₹42,000/-</strong>, <strong>64 Trophies</strong> &amp; <strong>50 Medals</strong>!
             </p>
             <div className={styles.heroMeta}>
               <div className={styles.metaPill}>
-                <Calendar size={18} /> AUGUST 23RD 2026 (SUNDAY)
+                <Calendar size={18} /> 24-01-2027 (SUNDAY)
               </div>
               <div className={styles.metaPill}>
-                <MapPin size={18} /> ST ANN'S EM SCHOOL, PILLIGUNDLA
+                <MapPin size={18} /> AFFLATUS GLOBAL SCHOOL, ANANTAPURAMU
               </div>
               <div className={styles.metaPill}>
-                <CreditCard size={18} /> ENTRY FEE: 500000000
+                <CreditCard size={18} /> ENTRY FEE: ₹500/-
               </div>
             </div>
 
             <div className={styles.heroActions}>
               <a href="#register-form" className={styles.heroRegisterBtn}>
-                ✍️ REGISTER PLAYER NOW (₹500)
+                ✍️ REGISTER PLAYER NOW (₹500/-)
               </a>
             </div>
           </div>
@@ -164,20 +190,20 @@ export default async function TournamentPage() {
           <div className={styles.statsGrid}>
             <div className={styles.statCard}>
               <div className={styles.statIcon}><Trophy /></div>
-              <div className={styles.statValue}>₹32,000</div>
+              <div className={styles.statValue}>₹42,000/-</div>
               <div className={styles.statLabel}>Total Cash Prizes</div>
             </div>
 
             <div className={styles.statCard}>
               <div className={styles.statIcon}><Award /></div>
-              <div className={styles.statValue}>64 Trophies</div>
-              <div className={styles.statLabel}>For All Category Winners</div>
+              <div className={styles.statValue}>64 Trophies &amp; 50 Medals</div>
+              <div className={styles.statLabel}>Open, Age Categories &amp; 6th–10th</div>
             </div>
 
             <div className={styles.statCard}>
               <div className={styles.statIcon}><Utensils /></div>
               <div className={styles.statValue}>Free Lunch</div>
-              <div className={styles.statLabel}>Provided For All Players</div>
+              <div className={styles.statLabel}>Provided For All Participants</div>
             </div>
 
             <div className={styles.statCard}>
@@ -198,30 +224,48 @@ export default async function TournamentPage() {
 
             {/* GRAND CASH PRIZE HIGHLIGHT BANNER */}
             <div className={styles.prizeBanner}>
-              <div className={styles.prizeBannerBadge}>✨ OFFICIAL PRIZE POOL ✨</div>
+              <div className={styles.prizeBannerBadge}>✨ OFFICIAL 2027 PRIZE POOL ✨</div>
               <h2 className={styles.prizeBannerTitle}>
-                GRAND TOTAL CASH PRIZE: <span className={styles.prizeGoldText}>₹32,000</span>
+                GRAND TOTAL CASH PRIZE: <span className={styles.prizeGoldText}>₹42,000/-</span>
               </h2>
               <p className={styles.prizeBannerSub}>
-                🏆 <strong>64 TROPHIES</strong> FOR ALL WINNERS &bull; 📜 CERTIFICATES FOR ALL PARTICIPANTS &bull; 🍱 FREE LUNCH
+                🏆 <strong>64 TROPHIES</strong> &bull; 🥇 <strong>50 MEDALS (6th–10th)</strong> &bull; 📜 CERTIFICATES &bull; 🍱 LUNCH FOR ALL
               </p>
 
               <div className={styles.topPrizesRow}>
                 <div className={styles.topPrizeBox}>
-                  <span className={styles.topPrizeRank}>🥇 1st Rank (Open)</span>
-                  <span className={styles.topPrizeAmount}>₹5,000</span>
-                  <span className={styles.topPrizeSub}>+ Trophy</span>
+                  <span className={styles.topPrizeRank}>🥇 Open Category</span>
+                  <span className={styles.topPrizeAmount}>₹20,000/-</span>
+                  <span className={styles.topPrizeSub}>1st Prize: ₹6,000 + Trophy</span>
                 </div>
                 <div className={styles.topPrizeBox}>
-                  <span className={styles.topPrizeRank}>🥈 2nd Rank (Open)</span>
-                  <span className={styles.topPrizeAmount}>₹3,000</span>
-                  <span className={styles.topPrizeSub}>+ Trophy</span>
+                  <span className={styles.topPrizeRank}>🥈 Age Categories</span>
+                  <span className={styles.topPrizeAmount}>₹20,000/-</span>
+                  <span className={styles.topPrizeSub}>Boys &amp; Girls Separate</span>
                 </div>
                 <div className={styles.topPrizeBox}>
-                  <span className={styles.topPrizeRank}>🥉 3rd Rank (Open)</span>
-                  <span className={styles.topPrizeAmount}>₹2,000</span>
-                  <span className={styles.topPrizeSub}>+ Trophy</span>
+                  <span className={styles.topPrizeRank}>🏅 Special Award</span>
+                  <span className={styles.topPrizeAmount}>₹2,000/-</span>
+                  <span className={styles.topPrizeSub}>AGS &amp; RK Academy</span>
                 </div>
+              </div>
+            </div>
+
+            {/* Official Tournament Poster */}
+            <div className={styles.infoCard}>
+              <h3 className={styles.cardTitle}>
+                <Trophy size={22} className={styles.cardTitleIcon} />
+                Official Tournament Brochure
+              </h3>
+              <div className={styles.posterWrapper}>
+                <Image
+                  src="/tmt-2027-poster.jpg"
+                  alt="RK Chess Academy 3rd Open Chess Tournament 2027 Official Poster"
+                  width={900}
+                  height={1280}
+                  className={styles.posterImg}
+                  unoptimized
+                />
               </div>
             </div>
 
@@ -229,10 +273,10 @@ export default async function TournamentPage() {
             <div className={styles.infoCard}>
               <h3 className={styles.cardTitle}>
                 <Trophy size={22} className={styles.cardTitleIcon} />
-                Age Categories (Boys & Girls Separate)
+                Age Categories (Boys &amp; Girls Separate)
               </h3>
               <p style={{ color: "var(--text-secondary)", marginBottom: "1.25rem" }}>
-                Players will compete in their respective age category based on birth year rules:
+                Players compete in separate Boys &amp; Girls categories based on the 2027 FIDE birth-year calendar:
               </p>
               <div className={styles.categoryGrid}>
                 <div className={styles.categoryPill}>Under 7</div>
@@ -248,7 +292,7 @@ export default async function TournamentPage() {
             <div className={styles.infoCard}>
               <h3 className={styles.cardTitle}>
                 <Award size={22} className={styles.cardTitleIcon} />
-                Open Category Cash Prizes (Total ₹17,000)
+                Open Category Cash Prizes (Total ₹20,000/-)
               </h3>
               <div className={styles.tableWrapper}>
                 <table className={styles.prizeTable}>
@@ -259,16 +303,12 @@ export default async function TournamentPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td>1st Prize</td><td>₹5,000 + Trophy</td></tr>
-                    <tr><td>2nd Prize</td><td>₹3,000 + Trophy</td></tr>
-                    <tr><td>3rd Prize</td><td>₹2,000 + Trophy</td></tr>
-                    <tr><td>4th Prize</td><td>₹1,500 + Trophy</td></tr>
-                    <tr><td>5th Prize</td><td>₹1,200 + Trophy</td></tr>
-                    <tr><td>6th Prize</td><td>₹1,000 + Trophy</td></tr>
-                    <tr><td>7th Prize</td><td>₹900 + Trophy</td></tr>
-                    <tr><td>8th Prize</td><td>₹850 + Trophy</td></tr>
-                    <tr><td>9th Prize</td><td>₹800 + Trophy</td></tr>
-                    <tr><td>10th Prize</td><td>₹750 + Trophy</td></tr>
+                    {OPEN_CATEGORY_PRIZES.map((row) => (
+                      <tr key={row.rank}>
+                        <td>{row.rank}</td>
+                        <td>{row.amount}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -277,48 +317,46 @@ export default async function TournamentPage() {
             {/* Category Prizes */}
             <div className={styles.infoCard}>
               <h3 className={styles.cardTitle}>
-                <Trophy size={22} className={styles.cardTitleIcon} />
-                Age Category Prizes (U7, U9, U11, U13, U15)
+                <Medal size={22} className={styles.cardTitleIcon} />
+                Age Category Prize List (Total ₹20,000/-)
               </h3>
+              <p style={{ color: "var(--text-secondary)", marginBottom: "0.75rem", fontSize: "0.92rem" }}>
+                Applicable separately for <strong>Boys &amp; Girls</strong> in <strong>U7, U9, U11, U13, and U15</strong>:
+              </p>
               <div className={styles.tableWrapper}>
                 <table className={styles.prizeTable}>
                   <thead>
                     <tr>
                       <th>Position</th>
-                      <th>Prize</th>
+                      <th>Prize (Each Category)</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td>1st Prize</td><td>₹800 + Trophy</td></tr>
-                    <tr><td>2nd Prize</td><td>₹500 + Trophy</td></tr>
-                    <tr><td>3rd, 4th & 5th Prizes</td><td>Trophy</td></tr>
+                    {AGE_CATEGORY_PRIZES.map((row) => (
+                      <tr key={row.place}>
+                        <td>{row.place}</td>
+                        <td>{row.prize}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
             </div>
 
-            {/* Special Trophies */}
+            {/* Special Awards */}
             <div className={styles.infoCard}>
               <h3 className={styles.cardTitle}>
                 <Award size={22} className={styles.cardTitleIcon} />
-                Special Trophies (Each ₹500 Prize)
+                Special Awards (Total Cash Prize: ₹2,000/-)
               </h3>
               <div className={styles.specialTrophiesList}>
                 <div className={styles.specialItem}>
-                  <span>Best St Ann's EM School Best Boy</span>
-                  <span className={styles.specialPrice}>₹500 + Trophy</span>
+                  <span>AGS School Winner (Afflatus Global School)</span>
+                  <span className={styles.specialPrice}>Cash Prize + Trophy</span>
                 </div>
                 <div className={styles.specialItem}>
-                  <span>Best St Ann's EM School Best Girl</span>
-                  <span className={styles.specialPrice}>₹500 + Trophy</span>
-                </div>
-                <div className={styles.specialItem}>
-                  <span>Best RK Chess Academy Best Boy</span>
-                  <span className={styles.specialPrice}>₹500 + Trophy</span>
-                </div>
-                <div className={styles.specialItem}>
-                  <span>Best RK Chess Academy Best Girl</span>
-                  <span className={styles.specialPrice}>₹500 + Trophy</span>
+                  <span>RK Chess Academy Winner</span>
+                  <span className={styles.specialPrice}>Cash Prize + Trophy</span>
                 </div>
               </div>
             </div>
@@ -327,9 +365,17 @@ export default async function TournamentPage() {
             <div className={styles.infoCard}>
               <h3 className={styles.cardTitle}>
                 <ShieldCheck size={22} className={styles.cardTitleIcon} />
-                Important Tournament Rules
+                Important Tournament Information
               </h3>
               <div className={styles.rulesList}>
+                <div className={styles.ruleItem}>
+                  <Calendar size={18} />
+                  <span><strong>Tournament Date:</strong> 24-01-2027 (Sunday).</span>
+                </div>
+                <div className={styles.ruleItem}>
+                  <MapPin size={18} />
+                  <span><strong>Venue:</strong> Afflatus Global School, Anantapuramu.</span>
+                </div>
                 <div className={styles.ruleItem}>
                   <CheckCircle2 size={18} />
                   <span><strong>Equipment:</strong> All players must bring their own Chess Boards / Sets.</span>
@@ -340,15 +386,11 @@ export default async function TournamentPage() {
                 </div>
                 <div className={styles.ruleItem}>
                   <AlertCircle size={18} />
-                  <span><strong>Spot Entry:</strong> Spot entries are strictly NOT allowed. Online registration mandatory.</span>
+                  <span><strong>Registration &amp; Queries:</strong> Online registration mandatory. WhatsApp / PhonePe: <strong>9700793197</strong>.</span>
                 </div>
                 <div className={styles.ruleItem}>
                   <ShieldCheck size={18} />
                   <span><strong>Fair Play:</strong> Fair play will be strictly enforced. Decisions of the Chief Arbiter are final.</span>
-                </div>
-                <div className={styles.ruleItem}>
-                  <Award size={18} />
-                  <span><strong>Special Momento:</strong> Special momento awarded for Academy Coaches who register more than 10 players.</span>
                 </div>
               </div>
             </div>
@@ -358,9 +400,9 @@ export default async function TournamentPage() {
           {/* Right Column: Player Registration Form */}
           <div id="register-form">
             <div className={styles.infoCard}>
-              <h3 className={styles.cardTitle}>Register for Tournament</h3>
+              <h3 className={styles.cardTitle}>Register for 3rd Open Tournament 2027</h3>
               <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
-                Fill out the player registration form below and upload your UPI payment screenshot (Entry Fee: ₹500).
+                Fill out the player registration form below and upload your UPI / PhonePe payment screenshot (Entry Fee: ₹500/-).
               </p>
               <RegistrationForm />
             </div>
@@ -373,7 +415,7 @@ export default async function TournamentPage() {
       <footer style={{ background: "#090e17", color: "white", padding: "2.5rem 0", textAlign: "center", borderTop: "4px solid var(--brand-red)" }}>
         <div className="container">
           <p style={{ color: "#94a3b8", fontSize: "0.95rem" }}>
-            &copy; {new Date().getFullYear()} RK Chess Academy. All rights reserved.
+            &copy; {new Date().getFullYear()} RK Chess Academy, Anantapuramu. All rights reserved.
           </p>
         </div>
       </footer>

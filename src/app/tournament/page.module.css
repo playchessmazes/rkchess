@@ -427,6 +427,25 @@
   font-weight: 600;
 }
 
+.posterWrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: #0f172a;
+}
+
+.posterImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rulesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
 .ruleItem {
   display: flex;
   align-items: flex-start;
